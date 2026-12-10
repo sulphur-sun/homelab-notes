@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <title></title>
 <body>
-    <form action="" method="post" class="form-example">
-  <div class="form-example">
-    <label for="name">Note name: </label>
-    <input type="text" name="name" id="name" required />
-  </div>
-  <div class="form-example">
-    <label for="text">text: </label>
-    <input type="text" name="text" id="text" required />
-  </div>
-  <div class="form-example">
-    <input type="submit" value="submit" />
-  </div>
+    <h1>Новая заметка в «{{ .Folder }}»</h1>
+
+<form action="/notes/{{ .Folder }}/new" method="POST">
+    <label>Заголовок
+        <input name="name" required maxlength="200">
+    </label>
+    <label>Текст
+        <textarea name="text" rows="8" required></textarea>
+    </label>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="/notes/{{ .Folder }}">Отмена</a>
 </form>
 </body>

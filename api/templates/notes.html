@@ -8,28 +8,41 @@
         .note { border: 1px solid #ccc; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
         .note h2 { margin: 0 0 .5rem; }
         .empty { color: #888; font-style: italic; }
+        .folder h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.35em;      
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .folder h2 .icon {
+            height: 1.2em;  
+            width: auto;      
+            flex: none;       
+        }
     </style>
 </head>
 <body>
-    <h1>Заметки</h1>
+    <a href="/">← Все папки</a>
+    <h1>{{ .Folder }}</h1>
 
-    {{ if . }}
-        {{ range . }}
+    <a href="/notes/{{ .Folder }}/new" class="btn">+ Новая заметка</a>
+
+    {{ if .Notes }}
+        {{ range .Notes }}
             <div class="note">
                 <h2>{{ .Name }}</h2>
                 <p>{{ .Text }}</p>
 
-                <form action="/delete/{{ .Id }}" method="POST"
-                    onsubmit="return confirm('Удалить эту заметку?');"
-                    style="display:inline">
+                <form action="/notes/{{ $.Folder }}/delete/{{ .Id }}" method="POST"
+                      onsubmit="return confirm('Удалить эту заметку?');"
+                      style="display:inline">
                     <button type="submit" class="btn btn-danger">Удалить</button>
                 </form>
             </div>
         {{ end }}
     {{ else }}
-        <p class="empty">Заметок пока нет.</p>
+        <p class="empty">В этой папке заметок нет.</p>
     {{ end }}
-
-    <a href="/new" class="btn">new note</a>
 </body>
 </html>

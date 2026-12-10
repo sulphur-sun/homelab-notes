@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Категории</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        .folder {
+        margin: 0.5rem 0;
+        }
+
+        .folder-link {
+        display: flex;
+        align-items: center;
+        gap: 0.35em;
+        font-size: 1.1rem;      
+        text-decoration: none;
+        color: inherit;
+        }
+
+        .folder-link:hover {
+        text-decoration: underline;
+        }
+
+        .folder-link .icon {
+        height: 1.2em;           
+        width: auto;
+        flex: none;              
+        }
+
+        .folder-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        }      
+    </style>
+</head>
+<body>
+    <h1>Заметки</h1>
+
+    {{ if .Folders }}
+        {{ range .Folders }}
+            <div class="folder">
+            <a href="/notes/{{ . }}" class="folder-link">
+                <img src="/icons/folder.png" alt="" class="icon">
+                <span class="folder-name">{{ . }}</span>
+            </a>
+            </div>
+        {{ end }}
+    {{ else }}
+        <p class="empty">Папок пока нет.</p>
+    {{ end }}
+
+    <a href="/add_folder" class="btn">new folder</a>
+</body>
+</html>
